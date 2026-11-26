@@ -1,6 +1,7 @@
 package managers;
 
 import entities.Pasto;
+import interfaces.CrudRepository;
 import repositories.ManejoRepository;
 import repositories.PastoRepository;
 
@@ -8,16 +9,14 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 public class PastoManager {
-    public PastoRepository pastoRepository;
-    public ManejoRepository manejoRepository;
+    public CrudRepository<Pasto, Integer> repository;
 
-    public PastoManager(PastoRepository pastoRepository, ManejoRepository manejoRepository) {
-        this.pastoRepository = pastoRepository;
-        this.manejoRepository = manejoRepository;
+    public PastoManager(CrudRepository<Pasto, Integer> repository) {
+        this.repository = repository;
     }
 
     public void list() {
-        ArrayList<Pasto> pastos = this.pastoRepository.findAll();
+        ArrayList<Pasto> pastos = this.repository.findAll();
         System.out.println("Listando pastos...");
 
         if (pastos.size() <= 0) {
@@ -44,7 +43,7 @@ public class PastoManager {
 
         // Create
         Pasto pasto = new Pasto(local, capacidade);
-        this.pastoRepository.insert(pasto);
+        this.repository.insert(pasto);
     }
 
     public void remove() {
@@ -55,6 +54,6 @@ public class PastoManager {
         Integer idPasto = input.nextInt();
 
         // Remove
-        this.pastoRepository.remove(idPasto);
+        this.repository.remove(idPasto);
     }
 }

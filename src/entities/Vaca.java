@@ -7,6 +7,8 @@ public class Vaca {
     protected String nome;
     protected String brinco;
     protected boolean isManejada;
+    protected boolean isNovilha;
+
 
     // Insertion Constructor
     public Vaca(String nome, String brinco) {
@@ -14,20 +16,16 @@ public class Vaca {
         this.brinco = brinco;
     }
 
-    public Vaca(int id, String nome, String brinco) {
-        this.id = id;
-        this.nome = nome;
-        this.brinco = brinco;
-        this.isManejada = false;
-    }
-
-    public Vaca(int id, String nome, String brinco, boolean isManejada) {
+    // From Database Constructor
+    public Vaca(int id, String nome, String brinco, boolean isManejada, boolean isNovilha) {
         this.id = id;
         this.nome = nome;
         this.brinco = brinco;
         this.isManejada = isManejada;
+        this.isNovilha = isNovilha;
     }
 
+    // Services Updates Constructor
     public Vaca(Vaca vaca) {
         this.id = vaca.id;
         this.nome = vaca.nome;
@@ -42,11 +40,14 @@ public class Vaca {
         } else {
             manejadaRep = "Não";
         }
-        return "[ID: " + this.id + "] Nome: " + this.nome + " - Brinco: " + this.brinco + " - Manejada: " + manejadaRep;
-    }
 
-    public Vaca vacaInfo() {
-        return new Vaca(this);
+        String novilhaRep = "";
+        if (this.isNovilha) {
+            novilhaRep = "Novilha";
+        } else {
+            novilhaRep = "Vaca";
+        }
+        return "[ID: " + this.id + "] Nome: " + this.nome + " - Brinco: " + this.brinco + " - Manejada: " + manejadaRep + " - Categoria: " + novilhaRep ;
     }
 
     // Getters
@@ -62,6 +63,10 @@ public class Vaca {
         return this.isManejada;
     }
 
+    public boolean getIsNovilha() {
+        return this.isNovilha;
+    }
+
     // Setters
     public void setNome(String nome) {
         this.nome = nome;
@@ -70,7 +75,12 @@ public class Vaca {
     public void setBrinco(String brinco) {
         this.brinco = brinco;
     }
+
     public void setIsManejada(boolean isManejada) {
         this.isManejada = isManejada;
+    }
+
+    public void setIsNovilha(boolean isNovilha) {
+        this.isNovilha = isNovilha;
     }
 }

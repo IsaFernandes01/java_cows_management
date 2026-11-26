@@ -1,50 +1,37 @@
 package managers;
 
 import entities.Vaca;
-import repositories.ManejoRepository;
-import repositories.VacaRepository;
+import interfaces.CrudRepository;
 
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.List;
 import java.util.Scanner;
 
 public class VacaManager {
-    public VacaRepository vacaRepository;
-    public ManejoRepository manejoRepository;
+    public CrudRepository<Vaca, Integer> repository;
 
-    public VacaManager(VacaRepository vacaRepository, ManejoRepository manejoRepository) {
-        this.vacaRepository = vacaRepository;
-        this.manejoRepository = manejoRepository;
+    public VacaManager(CrudRepository<Vaca, Integer> repository) {
+        this.repository = repository;
     }
 
-    public void list() {
-        ArrayList<Vaca> vacas = this.vacaRepository.findAll();
-        System.out.println("Listando vaquinhas...");
-
-        if (vacas.size() <= 0) {
-            System.out.println("Nenhuma vaquinha encontrada");
-        }
-        for (Vaca vaca: vacas) {
-            System.out.println(vaca.vacaInfoFormated());
-        }
+    public List<Vaca> listVacas() {
+        List<Vaca> vacas = this.repository.findAll();
+        return vacas;
     }
 
-    public void create() {
-        Scanner input = new Scanner(System.in);
+    public Vaca getVaca(int id) {
+        Vaca vaca = this.repository.findById(id);
+        return vaca;
+    }
 
-        // Inputs
-        System.out.print("Nome da vaquinha: ");
-        String nome = input.nextLine();
-
-        System.out.print("Brinco da vaquinha: ");
-        String brinco = input.nextLine();
+    // Main flux
+    public void registerVaca(Vaca vaca) {
 
         // Create
-        Vaca vaca = new Vaca(nome, brinco);
-        this.vacaRepository.insert(vaca);
+        this.repository.insert(vaca);
     }
 
-    public void remove() {
+    public void removeVaca() {
         Scanner input = new Scanner(System.in);
 
         // Input
@@ -52,6 +39,6 @@ public class VacaManager {
         Integer idVaca = input.nextInt();
 
         // Remove
-        this.vacaRepository.remove(idVaca);
+        this.repository.remove(idVaca);
     }
 }

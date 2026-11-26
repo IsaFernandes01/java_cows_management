@@ -55,8 +55,9 @@ public class VacaRepository implements CrudRepository<Vaca, Integer> {
                 String nome = rs.getString("nome");
                 String brinco = rs.getString("brinco");
                 boolean isManejada = rs.getBoolean("isManejada");
+                boolean isNovilha = rs.getBoolean("isNovilha");
 
-                vaca = new Vaca(id, nome, brinco, isManejada);
+                vaca = new Vaca(id, nome, brinco, isManejada, isNovilha);
             }
         } catch (SQLException e) {
             System.out.println(e.getMessage());
@@ -87,8 +88,10 @@ public class VacaRepository implements CrudRepository<Vaca, Integer> {
                 String nome = rs.getString("nome");
                 String brinco = rs.getString("brinco");
                 boolean isManejada = rs.getBoolean("isManejada");
+                boolean isNovilha = rs.getBoolean("isNovilha");
 
-                Vaca vaca = new Vaca(id, nome, brinco, isManejada);
+
+                Vaca vaca = new Vaca(id, nome, brinco, isManejada, isNovilha);
 
                 vacas.add(vaca);
             }
@@ -104,7 +107,7 @@ public class VacaRepository implements CrudRepository<Vaca, Integer> {
 
     @Override
     public void update(Vaca vaca) { // Nova instancia atualizada
-        String sql = "UPDATE vacas SET nome = ?, brinco = ?, isManejada = ? WHERE id = ?";
+        String sql = "UPDATE vacas SET nome = ?, brinco = ?, isManejada = ?, statusReproducao = ? WHERE id = ?";
 
         PreparedStatement stmt = null;
 
@@ -132,6 +135,30 @@ public class VacaRepository implements CrudRepository<Vaca, Integer> {
                 System.out.println(e.getMessage());
                 System.out.println(e.getErrorCode());
             }
+        }
+    }
+
+    public void updateNovilhaToVaca(Vaca vaca) throws SQLException {
+        String sql = "UPDATE vacas SET isNovilha = false WHERE id = ?";
+
+        PreparedStatement stmt = null;
+
+        try {
+            Connection conn = Conn.getConn();
+            stmt = conn.prepareStatement(sql);
+            stmt.setInt(1, vaca.getId());
+
+            int rowCountAffected = stmt.executeUpdate();
+
+            if (rowCountAffected > 0) {
+                System.out.println("Vaca atualizada com sucesso!");
+                return;
+            } else {
+                System.out.println("Nenhuma vaca encontrada com o ID " + vaca.getId());
+                return;
+            }
+        } catch (SQLException e) {
+            throw e;
         }
     }
 

@@ -3,6 +3,8 @@ package managers;
 import entities.Manejo;
 import entities.Pasto;
 import entities.Vaca;
+import interfaces.CrdRepository;
+import interfaces.CrudRepository;
 import repositories.ManejoRepository;
 import repositories.PastoRepository;
 import repositories.VacaRepository;
@@ -11,11 +13,15 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 public class ManejoManager {
-    public ManejoRepository manejoRepository;
-    public VacaRepository vacaRepository;
-    public PastoRepository pastoRepository;
+    public CrdRepository<Manejo, Integer> manejoRepository;
+    public CrudRepository<Vaca, Integer> vacaRepository;
+    public CrudRepository<Pasto, Integer> pastoRepository;
 
-    public ManejoManager(ManejoRepository manejoRepository,VacaRepository vacaRepository, PastoRepository pastoRepository) {
+    public ManejoManager(
+            CrdRepository<Manejo, Integer> manejoRepository,
+            CrudRepository<Vaca, Integer> vacaRepository,
+            CrudRepository<Pasto, Integer> pastoRepository)
+    {
         this.manejoRepository = manejoRepository;
         this.vacaRepository = vacaRepository;
         this.pastoRepository = pastoRepository;
